@@ -11,6 +11,8 @@ use function Amp\async;
 
 /**
  * User API Controller
+ * 
+ * Example RESTful API controller for user management.
  */
 class UserController
 {
@@ -26,18 +28,20 @@ class UserController
                 'meta' => [
                     'total' => 0,
                     'page' => 1,
-                    'per_page' => 15,
+                    'per_page' => 20,
                 ],
             ]);
         });
     }
 
     /**
-     * Show a single user
+     * Get a single user
      */
-    public function show(Request $request, string $id): Future
+    public function show(Request $request, array $params): Future
     {
-        return async(function () use ($id) {
+        return async(function () use ($params) {
+            $id = $params['id'] ?? null;
+            
             // TODO: Implement user retrieval
             return Response::json([
                 'data' => [
@@ -57,10 +61,10 @@ class UserController
         return async(function () use ($request) {
             $data = $request->getParsedBody();
             
-            // TODO: Implement user creation
+            // TODO: Validate and create user
             return Response::json([
-                'data' => $data,
                 'message' => 'User created successfully',
+                'data' => $data,
             ], 201);
         });
     }
@@ -68,15 +72,16 @@ class UserController
     /**
      * Update a user
      */
-    public function update(Request $request, string $id): Future
+    public function update(Request $request, array $params): Future
     {
-        return async(function () use ($request, $id) {
+        return async(function () use ($request, $params) {
+            $id = $params['id'] ?? null;
             $data = $request->getParsedBody();
             
-            // TODO: Implement user update
+            // TODO: Validate and update user
             return Response::json([
-                'data' => array_merge(['id' => $id], $data),
                 'message' => 'User updated successfully',
+                'data' => array_merge(['id' => $id], $data),
             ]);
         });
     }
@@ -84,10 +89,12 @@ class UserController
     /**
      * Delete a user
      */
-    public function destroy(Request $request, string $id): Future
+    public function destroy(Request $request, array $params): Future
     {
-        return async(function () use ($id) {
-            // TODO: Implement user deletion
+        return async(function () use ($params) {
+            $id = $params['id'] ?? null;
+            
+            // TODO: Delete user
             return Response::json([
                 'message' => 'User deleted successfully',
             ]);
