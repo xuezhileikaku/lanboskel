@@ -1,3 +1,5 @@
+
+
 # HybridPHP Application
 
 基于 HybridPHP 框架构建的高性能异步 PHP 应用。
@@ -85,6 +87,7 @@ my-app/
 ├── config/                 # 配置文件
 │   ├── app.php             # 应用配置
 │   ├── database.php        # 数据库配置
+│   ├── auth.php            # 认证配置
 │   └── cache.php           # 缓存配置
 ├── database/               # 数据库相关
 │   ├── migrations/         # 迁移文件
